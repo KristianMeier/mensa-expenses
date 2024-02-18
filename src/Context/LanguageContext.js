@@ -17,7 +17,8 @@ export const LanguageContextProvider = ({ children }) => {
 
   const TEXT = language === 'danish' ? dan : eng
 
-  const languageButtonText = language === 'danish' ? 'English' : 'Dansk'
+  const languageButtonText =
+    language === 'danish' ? 'Change to English' : 'Skift til Dansk'
 
   return (
     <LanguageContext.Provider

@@ -82,13 +82,13 @@ export const ReceiptPageNew = () => {
       .then(
         (response) => {
           console.log('Email successfully sent!', response)
-          setDialogTitle('Tjek din email')
-          setDialogMessage('Vi har sendt loginoplysninger til dig på din email')
+          setDialogTitle(TEXT.after_submit_modal_title_succes)
+          setDialogMessage(TEXT.after_submit_modal_info_succes)
         },
         (error) => {
           console.log('Failed to send email:', error)
-          setDialogTitle('Der opstod en fejl')
-          setDialogMessage('Kontakt os på test@test.dk')
+          setDialogTitle(TEXT.after_submit_modal_title_fail)
+          setDialogMessage(TEXT.after_submit_modal_info_fail)
         }
       )
   }
@@ -310,7 +310,10 @@ export const ReceiptPageNew = () => {
       <Dialog
         open={isModalOpen}
         onClose={handleModal}>
-        <DialogTitle>{TEXT.expense_submitted}</DialogTitle>
+        <DialogTitle>{dialogTitle}</DialogTitle>
+        <DialogContent>
+          <DialogContentText>{dialogMessage}</DialogContentText>
+        </DialogContent>
         <Button
           onClick={() => {
             handleModal()

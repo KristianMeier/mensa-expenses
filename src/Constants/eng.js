@@ -1,6 +1,4 @@
 export const eng = {
-  long_text:
-    'You can integrate with E-conomic, Billy, and Dinero using the app. The expenser can submit expenses with their mobile, which go directly into the Cash Journal',
   button_ok: 'Ok',
   registrer_button_uploaded: 'Receipt Uploaded',
   registrer_button_not_uploaded: 'Upload a receipt',
@@ -39,4 +37,9 @@ export const eng = {
   email: 'Email',
   no_file: 'No file selected',
   fill_all_fields: 'Please fill all fields',
+  // AfterSubmitModal
+  after_submit_modal_title_succes: 'Expense submitted',
+  after_submit_modal_info_succes: 'Submition sent to our bookkeeper',
+  after_submit_modal_title_fail: 'Expense not submitted',
+  after_submit_modal_info_fail: 'Submition failed, please contact it@mensa.dk',
 }

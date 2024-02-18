@@ -1,6 +1,4 @@
 export const dan = {
-  long_text:
-    'Du kan med appen integrere til E-conomic, Billy og Dinero. Udlæggeren kan med mobilen indsende udlæg, som havner direkte i Kassekladen',
   button_ok: 'Ok',
   registrer_button_uploaded: 'Bilag uploadet',
   registrer_button_not_uploaded: 'Upload ét bilag',
@@ -38,4 +36,10 @@ export const dan = {
   email: 'Email',
   no_file: 'Ingen fil valgt',
   fill_all_fields: 'Udfyld venligst alle felter',
+  // AfterSubmitModal
+  after_submit_modal_title_succes: 'Udlæg indsendt',
+  after_submit_modal_info_succes: 'Indsendelse sendt til vores regnskabsfører',
+  after_submit_modal_title_fail: 'Udlæg ikke indsendt',
+  after_submit_modal_info_fail:
+    'Indsendelse mislykkedes, kontakt venligst it@mensa.dk',
 }
