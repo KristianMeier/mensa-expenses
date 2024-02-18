@@ -7,7 +7,6 @@ import {
   Dialog,
   DialogTitle,
   Typography,
-  Box,
   Tooltip,
   IconButton,
   DialogContent,
@@ -17,13 +16,8 @@ import {
 import { useLanguageContext } from '../Context/LanguageContext'
 import emailjs from 'emailjs-com'
 import { useState } from 'react'
-import { CloudUpload } from '@mui/icons-material'
-import CheckCircleIcon from '@mui/icons-material/CheckCircle'
-import { green } from '@mui/material/colors'
 import InfoIcon from '@mui/icons-material/Info'
 import CircularProgress from '@mui/material/CircularProgress'
-import { SendFile } from './SendFile'
-import { SendFileTwo } from './SendFileTwo'
 import { SendFileThree } from './SendFileThree'
 
 emailjs.init('user_8HEIx6CnEORghk_fMdGcv')
@@ -37,9 +31,7 @@ export const ReceiptPageNew = () => {
     email: 'kkm@mensa.dk',
     category: 'Hotel',
     description: 'test test test',
-    receipt: 'test',
     date: '2222-01-01',
-    placeholderReceipt: '',
   }
 
   const [formData, setFormData] = useState(testData)
@@ -57,9 +49,7 @@ export const ReceiptPageNew = () => {
     email: '',
     category: '',
     description: '',
-    receipt: null,
     date: '',
-    placeholderReceipt: TEXT.no_file,
   }
 
   const handleChange = (e) => {
@@ -72,15 +62,6 @@ export const ReceiptPageNew = () => {
 
   const handleInfoDialogClose = () => {
     setInfoDialogOpen(false)
-  }
-
-  const handleReciptUpload = async (e) => {
-    const file = e.target.files[0]
-    const placeHolderFileName = file.name
-    setFormData({
-      ...formData,
-      receipt: placeHolderFileName,
-    })
   }
 
   const handleRequestDemo = () => {
@@ -128,8 +109,6 @@ export const ReceiptPageNew = () => {
   const handleAlertModal = () => {
     setIsAlertModalOpen(!isAlertModalOpen)
   }
-
-  const isNoReceiptUploaded = formData.receipt === null
 
   return (
     <Container
@@ -235,45 +214,7 @@ export const ReceiptPageNew = () => {
         <Grid
           item
           xs={12}>
-          <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <Button
-              variant="outlined"
-              component="label"
-              style={{
-                borderColor: formData.receipt ? green[500] : undefined,
-                color: formData.receipt ? green[500] : undefined,
-              }}>
-              {formData.receipt ? (
-                <CheckCircleIcon
-                  style={{ color: green[500], marginRight: '10px' }}
-                />
-              ) : (
-                <CloudUpload style={{ marginRight: '10px' }} />
-              )}
-              {formData.receipt
-                ? TEXT.registrer_button_uploaded
-                : TEXT.registrer_button_not_uploaded}
-              <input
-                name="receipt"
-                type="file"
-                hidden
-                accept="image/*"
-                onChange={handleReciptUpload}
-              />
-            </Button>
-            {isNoReceiptUploaded && (
-              <Typography
-                variant="subtitle1"
-                color="textSecondary"
-                sx={{
-                  fontStyle: 'italic',
-                  color: 'secondary',
-                  paddingLeft: 1.5,
-                }}>
-                {TEXT.no_file}
-              </Typography>
-            )}
-          </Box>
+          <SendFileThree />
         </Grid>
         <Grid
           item
@@ -289,8 +230,7 @@ export const ReceiptPageNew = () => {
                 !formData.date ||
                 !formData.amount ||
                 !formData.category ||
-                !formData.description ||
-                !formData.receipt
+                !formData.description
               ) {
                 handleAlertModal()
                 return
@@ -309,11 +249,6 @@ export const ReceiptPageNew = () => {
               <InfoIcon />
             </IconButton>
           </Tooltip>
-        </Grid>
-        <Grid
-          item
-          xs={12}>
-          <SendFileThree />
         </Grid>
       </Grid>
       <Dialog

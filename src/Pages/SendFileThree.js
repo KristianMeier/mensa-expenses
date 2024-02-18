@@ -5,7 +5,6 @@ import {
   TextField,
   Button,
   Grid,
-  Typography,
   Box,
   Dialog,
   DialogContent,
@@ -52,11 +51,6 @@ export const SendFileThree = () => {
 
   return (
     <Container maxWidth="sm">
-      <Typography
-        variant="h6"
-        gutterBottom>
-        Send Email
-      </Typography>
       <form
         id="form"
         onSubmit={handleSubmit}>
@@ -67,7 +61,6 @@ export const SendFileThree = () => {
             item
             xs={12}>
             <TextField
-              variant="outlined"
               fullWidth
               type="file"
               InputLabelProps={{ shrink: true }}
