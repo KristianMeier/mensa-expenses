@@ -24,7 +24,7 @@ import InfoIcon from '@mui/icons-material/Info'
 import CircularProgress from '@mui/material/CircularProgress'
 import { SendFile } from './SendFile'
 import { SendFileTwo } from './SendFileTwo'
-import { SendFileThree } from './SendFileThree'
+import { ReceiptPageWrapper } from './ReceiptpageWrapper'
 
 emailjs.init('user_8HEIx6CnEORghk_fMdGcv')
 
@@ -313,7 +313,7 @@ export const ReceiptBackUp = () => {
         <Grid
           item
           xs={12}>
-          <SendFileThree />
+          <ReceiptPageWrapper />
         </Grid>
       </Grid>
       <Dialog
