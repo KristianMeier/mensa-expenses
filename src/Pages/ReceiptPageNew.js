@@ -17,7 +17,6 @@ import {
   CircularProgress,
 } from '@mui/material'
 import InfoIcon from '@mui/icons-material/Info'
-import { CloudUpload as CloudUploadIcon } from '@mui/icons-material'
 import { useLanguageContext } from '../Context/LanguageContext'
 
 emailjs.init('user_8HEIx6CnEORghk_fMdGcv')
@@ -46,10 +45,6 @@ export const ReceiptPageNew = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
-  const handleFileChange = (e) => {
-    setFile(e.target.files[0])
-  }
-
   const handleInfoDialogOpen = () => {
     setInfoDialogOpen(true)
   }
@@ -59,8 +54,16 @@ export const ReceiptPageNew = () => {
   }
 
   const handleRequestDemo = () => {
-    if (!file) {
-      alert('Please attach a file.')
+    if (
+      !formData.name ||
+      !formData.email ||
+      !formData.date ||
+      !formData.amount ||
+      !formData.category ||
+      !formData.description ||
+      !file
+    ) {
+      setIsAlertModalOpen(true)
       return
     }
 
@@ -104,6 +107,10 @@ export const ReceiptPageNew = () => {
 
   const handleAlertModal = () => {
     setIsAlertModalOpen(!isAlertModalOpen)
+  }
+
+  const handleFileChange = (e) => {
+    setFile(e.target.files[0]) // This will set the chosen file into state
   }
 
   return (
@@ -212,15 +219,11 @@ export const ReceiptPageNew = () => {
           item
           xs={12}>
           <TextField
-            fullWidth
             type="file"
-            InputLabelProps={{ shrink: true }}
-            InputProps={{
-              endAdornment: <CloudUploadIcon />,
-            }}
-            name="file"
-            id="file"
+            fullWidth
             onChange={handleFileChange}
+            InputLabelProps={{ shrink: true }}
+            variant="outlined"
           />
         </Grid>
         <Grid
@@ -229,43 +232,7 @@ export const ReceiptPageNew = () => {
           <Button
             variant="contained"
             color="primary"
-            type="submit"
-            onClick={() => {
-              handleRequestDemo()
-              resetData() // Optionally reset form here
-            }}>
-            {TEXT.submit_expense}
-          </Button>
-          <Tooltip
-            title={TEXT.how_to_use}
-            sx={{ ml: 1 }}>
-            <IconButton size={'medium'}>
-              <InfoIcon />
-            </IconButton>
-          </Tooltip>
-        </Grid>
-        <Grid
-          item
-          xs={12}>
-          <Button
-            variant="contained"
-            color="primary"
-            type="submit"
-            onClick={() => {
-              if (
-                !formData.name ||
-                !formData.email ||
-                !formData.date ||
-                !formData.amount ||
-                !formData.category ||
-                !formData.description
-              ) {
-                handleAlertModal()
-                return
-              }
-              handleRequestDemo()
-              handleModal()
-            }}>
+            onClick={handleRequestDemo}>
             {TEXT.submit_expense}
           </Button>
           <Tooltip
