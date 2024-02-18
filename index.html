@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form id="form">
+      <div class="field">
+        <label for="file">file</label>
+        <input
+          type="file"
+          name="file"
+          id="file" />
+      </div>
+
+      <input
+        type="submit"
+        id="button"
+        value="Send Email" />
+    </form>
+
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script type="text/javascript">
+      emailjs.init('vewCrKxqS5W_lq7BU')
+      const btn = document.getElementById('button')
+
+      document
+        .getElementById('form')
+        .addEventListener('submit', function (event) {
+          event.preventDefault()
+
+          btn.value = 'Sending...'
+
+          const serviceID = 'default_service'
+          const templateID = 'template_qzmp2l9'
+
+          emailjs.sendForm(serviceID, templateID, this).then(
+            () => {
+              btn.value = 'Send Email'
+              alert('Sent!')
+            },
+            (err) => {
+              btn.value = 'Send Email'
+              alert(JSON.stringify(err))
+            }
+          )
+        })
+    </script>
+  </body>
+</html>

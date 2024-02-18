@@ -22,6 +22,9 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import { green } from '@mui/material/colors'
 import InfoIcon from '@mui/icons-material/Info'
 import CircularProgress from '@mui/material/CircularProgress'
+import { SendFile } from './SendFile'
+import { SendFileTwo } from './SendFileTwo'
+import { SendFileThree } from './SendFileThree'
 
 emailjs.init('user_8HEIx6CnEORghk_fMdGcv')
 
@@ -34,9 +37,9 @@ export const ReceiptPageNew = () => {
     email: 'kkm@mensa.dk',
     category: 'Hotel',
     description: 'test test test',
-    receipt: null,
+    receipt: 'test',
     date: '2222-01-01',
-    placeholderReceipt: TEXT.no_file,
+    placeholderReceipt: '',
   }
 
   const [formData, setFormData] = useState(testData)
@@ -92,6 +95,12 @@ export const ReceiptPageNew = () => {
         'service_qeoz2v8',
         'template_jyhtxjp',
         templateParams,
+        // The fourth parameter might not be need. It's an API token.
+        // Above is the Service ID and Template ID. The User ID is initialised above the Componenter.
+        //  These 3 account-and-template-identifies are sufficient.
+        //  See this:https://chat.openai.com/share/53545e2c-c120-478c-9135-ab02a7adb8f8
+        //  HOWEVER. Our app fails without it. So maybe the 3 in the "file send" is not enough.
+        //  That means, a fourth parameter there is also needet.
         'vewCrKxqS5W_lq7BU'
       )
       .then(
@@ -301,6 +310,19 @@ export const ReceiptPageNew = () => {
             </IconButton>
           </Tooltip>
         </Grid>
+        <Grid
+          item
+          xs={12}>
+          <SendFile />
+        </Grid>
+        <Grid itemxp={12}>
+          <SendFileTwo />
+        </Grid>
+        <Grid
+          item
+          xs={12}>
+          <SendFileThree />
+        </Grid>
       </Grid>
       <Dialog
         open={isAlertModalOpen}
@@ -318,7 +340,19 @@ export const ReceiptPageNew = () => {
         onClose={handleModal}>
         <DialogTitle>{dialogTitle}</DialogTitle>
         <DialogContent>
-          <DialogContentText>{dialogMessage}</DialogContentText>
+          {/* Conditional rendering to show spinner or message */}
+          {dialogMessage === '' ? (
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}>
+              <CircularProgress />
+            </div>
+          ) : (
+            <DialogContentText>{dialogMessage}</DialogContentText>
+          )}
         </DialogContent>
         <Button
           onClick={() => {
