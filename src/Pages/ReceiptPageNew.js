@@ -1,24 +1,24 @@
+import React, { useState } from 'react'
+import emailjs from 'emailjs-com'
 import {
   Container,
   TextField,
   Button,
   Grid,
   MenuItem,
-  Dialog,
-  DialogTitle,
   Typography,
   Tooltip,
   IconButton,
+  Dialog,
+  DialogTitle,
   DialogContent,
   DialogContentText,
   DialogActions,
+  CircularProgress,
 } from '@mui/material'
-import { useLanguageContext } from '../Context/LanguageContext'
-import emailjs from 'emailjs-com'
-import { useState } from 'react'
 import InfoIcon from '@mui/icons-material/Info'
-import CircularProgress from '@mui/material/CircularProgress'
-import { SendFileThree } from './SendFileThree'
+import { CloudUpload as CloudUploadIcon } from '@mui/icons-material'
+import { useLanguageContext } from '../Context/LanguageContext'
 
 emailjs.init('user_8HEIx6CnEORghk_fMdGcv')
 
@@ -35,25 +35,19 @@ export const ReceiptPageNew = () => {
   }
 
   const [formData, setFormData] = useState(testData)
+  const [file, setFile] = useState(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isAlertModalOpen, setIsAlertModalOpen] = useState(false)
   const [infoDialogOpen, setInfoDialogOpen] = useState(false)
-
-  // Handle email dialog if failed/success
   const [dialogMessage, setDialogMessage] = useState('')
   const [dialogTitle, setDialogTitle] = useState('')
 
-  const noData = {
-    amount: '',
-    name: '',
-    email: '',
-    category: '',
-    description: '',
-    date: '',
-  }
-
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
+  }
+
+  const handleFileChange = (e) => {
+    setFile(e.target.files[0])
   }
 
   const handleInfoDialogOpen = () => {
@@ -65,23 +59,22 @@ export const ReceiptPageNew = () => {
   }
 
   const handleRequestDemo = () => {
-    const bookkeeperEmail = 'kristiankassoemeier@gmail.com'
-    const templateParams = {
-      ...formData,
-      recipients: `${bookkeeperEmail}, ${formData.email}`,
+    if (!file) {
+      alert('Please attach a file.')
+      return
     }
 
+    const form = new FormData()
+    for (const key in formData) {
+      form.append(key, formData[key])
+    }
+    form.append('file', file)
+
     emailjs
-      .send(
+      .sendForm(
         'service_qeoz2v8',
         'template_jyhtxjp',
-        templateParams,
-        // The fourth parameter might not be need. It's an API token.
-        // Above is the Service ID and Template ID. The User ID is initialised above the Componenter.
-        //  These 3 account-and-template-identifies are sufficient.
-        //  See this:https://chat.openai.com/share/53545e2c-c120-478c-9135-ab02a7adb8f8
-        //  HOWEVER. Our app fails without it. So maybe the 3 in the "file send" is not enough.
-        //  That means, a fourth parameter there is also needet.
+        form,
         'vewCrKxqS5W_lq7BU'
       )
       .then(
@@ -89,17 +82,20 @@ export const ReceiptPageNew = () => {
           console.log('Email successfully sent!', response)
           setDialogTitle(TEXT.after_submit_modal_title_succes)
           setDialogMessage(TEXT.after_submit_modal_info_succes)
+          setIsModalOpen(true)
         },
         (error) => {
           console.log('Failed to send email:', error)
           setDialogTitle(TEXT.after_submit_modal_title_fail)
           setDialogMessage(TEXT.after_submit_modal_info_fail)
+          setIsModalOpen(true)
         }
       )
   }
 
   const resetData = () => {
-    setFormData(noData)
+    setFormData(testData)
+    setFile(null)
   }
 
   const handleModal = () => {
@@ -211,10 +207,42 @@ export const ReceiptPageNew = () => {
             onChange={handleChange}
           />
         </Grid>
+        {/** File Upload Field **/}
         <Grid
           item
           xs={12}>
-          <SendFileThree />
+          <TextField
+            fullWidth
+            type="file"
+            InputLabelProps={{ shrink: true }}
+            InputProps={{
+              endAdornment: <CloudUploadIcon />,
+            }}
+            name="file"
+            id="file"
+            onChange={handleFileChange}
+          />
+        </Grid>
+        <Grid
+          item
+          xs={12}>
+          <Button
+            variant="contained"
+            color="primary"
+            type="submit"
+            onClick={() => {
+              handleRequestDemo()
+              resetData() // Optionally reset form here
+            }}>
+            {TEXT.submit_expense}
+          </Button>
+          <Tooltip
+            title={TEXT.how_to_use}
+            sx={{ ml: 1 }}>
+            <IconButton size={'medium'}>
+              <InfoIcon />
+            </IconButton>
+          </Tooltip>
         </Grid>
         <Grid
           item
@@ -251,44 +279,17 @@ export const ReceiptPageNew = () => {
           </Tooltip>
         </Grid>
       </Grid>
+      {/* Alert Modal */}
       <Dialog
         open={isAlertModalOpen}
         onClose={handleAlertModal}>
         <DialogTitle>{TEXT.fill_all_fields}</DialogTitle>
-        <Button
-          onClick={() => {
-            handleAlertModal()
-          }}>
-          {TEXT.close}
-        </Button>
+        <DialogActions>
+          <Button onClick={handleAlertModal}>{TEXT.close}</Button>
+        </DialogActions>
       </Dialog>
-      <Dialog
-        open={isModalOpen}
-        onClose={handleModal}>
-        <DialogTitle>{dialogTitle}</DialogTitle>
-        <DialogContent>
-          {/* Conditional rendering to show spinner or message */}
-          {dialogMessage === '' ? (
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}>
-              <CircularProgress />
-            </div>
-          ) : (
-            <DialogContentText>{dialogMessage}</DialogContentText>
-          )}
-        </DialogContent>
-        <Button
-          onClick={() => {
-            handleModal()
-            resetData()
-          }}>
-          {TEXT.close}
-        </Button>
-      </Dialog>
+
+      {/* Info Dialog */}
       <Dialog
         open={infoDialogOpen}
         onClose={handleInfoDialogClose}>
@@ -300,6 +301,29 @@ export const ReceiptPageNew = () => {
         </DialogContent>
         <DialogActions>
           <Button onClick={handleInfoDialogClose}>{TEXT.close}</Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Submission Feedback Dialog */}
+      <Dialog
+        open={isModalOpen}
+        onClose={handleModal}>
+        <DialogTitle>{dialogTitle}</DialogTitle>
+        <DialogContent>
+          {dialogMessage === '' ? (
+            <CircularProgress />
+          ) : (
+            <DialogContentText>{dialogMessage}</DialogContentText>
+          )}
+        </DialogContent>
+        <DialogActions>
+          <Button
+            onClick={() => {
+              handleModal()
+              resetData()
+            }}>
+            {TEXT.close}
+          </Button>
         </DialogActions>
       </Dialog>
     </Container>
