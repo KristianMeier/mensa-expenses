@@ -19,6 +19,7 @@ import {
 } from '@mui/icons-material'
 import { green } from '@mui/material/colors'
 import { useLanguageContext } from '../Context/LanguageContext'
+import imageCompression from 'browser-image-compression'
 
 export const ReceiptPageWrapper = ({ children, setShowTheRest }) => {
   const { TEXT } = useLanguageContext()
@@ -57,6 +58,19 @@ export const ReceiptPageWrapper = ({ children, setShowTheRest }) => {
   }
 
   const showFileForm = hideFileForm === false
+
+  const [compressedImage, setCompressedImage] = useState(null)
+
+  const handleImageUpload = async (event) => {
+    const file = event.target.files[0] // Get the uploaded file
+    const options = {
+      maxSizeMB: 0.45, // Set the maximum size
+      maxWidthOrHeight: 1920, // Optional, to resize the image if it's too large
+      useWebWorker: true, // Use a web worker for better performance
+    }
+    const compressedFile = await imageCompression(file, options) // Compress the image
+    setCompressedImage(compressedFile)
+  }
 
   return (
     <>
