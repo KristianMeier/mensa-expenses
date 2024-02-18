@@ -40,6 +40,10 @@ export const ReceiptPageNew = () => {
   const [isAlertModalOpen, setIsAlertModalOpen] = useState(false)
   const [infoDialogOpen, setInfoDialogOpen] = useState(false)
 
+  // Handle email dialog if failed/success
+  const [dialogMessage, setDialogMessage] = useState('')
+  const [dialogTitle, setDialogTitle] = useState('')
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
   }
@@ -76,8 +80,16 @@ export const ReceiptPageNew = () => {
         'vewCrKxqS5W_lq7BU'
       )
       .then(
-        (response) => console.log('Email successfully sent!', response),
-        (error) => console.log('Failed to send email:', error)
+        (response) => {
+          console.log('Email successfully sent!', response)
+          setDialogTitle('Tjek din email')
+          setDialogMessage('Vi har sendt loginoplysninger til dig på din email')
+        },
+        (error) => {
+          console.log('Failed to send email:', error)
+          setDialogTitle('Der opstod en fejl')
+          setDialogMessage('Kontakt os på test@test.dk')
+        }
       )
   }
 

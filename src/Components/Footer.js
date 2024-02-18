@@ -25,7 +25,7 @@ export const Footer = () => {
           <Link
             color="inherit"
             href="http://www.google.com">
-            www.demo-demo.dk
+            www.mensa.dk
           </Link>{' '}
           {new Date().getFullYear()}
         </Typography>

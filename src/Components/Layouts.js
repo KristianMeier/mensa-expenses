@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { createTheme, ThemeProvider } from '@mui/material/styles'
 import { Box, CssBaseline, GlobalStyles } from '@mui/material'
-import { AppBarGrey } from './AppBarGrey'
+import { NavBar } from './NavBar'
 import { Footer } from './Footer'
 
 const defaultTheme = createTheme()
@@ -12,7 +12,7 @@ export const Layout = () => (
       styles={{ ul: { margin: 0, padding: 0, listStyle: 'none' } }}
     />
     <CssBaseline />
-    <AppBarGrey />
+    <NavBar />
     <Box
       sx={{
         display: 'flex',
