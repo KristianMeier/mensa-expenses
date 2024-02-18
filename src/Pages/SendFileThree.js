@@ -1,51 +1,115 @@
 import React, { useState } from 'react'
 import emailjs from 'emailjs-com'
+import {
+  Container,
+  TextField,
+  Button,
+  Grid,
+  Typography,
+  Box,
+  Dialog,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
+  CircularProgress,
+} from '@mui/material'
+import {
+  CloudUpload as CloudUploadIcon,
+  CheckCircle as CheckCircleIcon,
+} from '@mui/icons-material'
+import { green } from '@mui/material/colors'
 
 export const SendFileThree = () => {
   const [sending, setSending] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [modalContent, setModalContent] = useState('')
 
   const handleSubmit = (e) => {
     e.preventDefault()
     setSending(true)
+    setIsModalOpen(true)
+    setModalContent('Sending...')
 
-    // Initialize EmailJS with your user ID
     emailjs.init('vewCrKxqS5W_lq7BU')
-
     const serviceID = 'default_service'
     const templateID = 'template_qzmp2l9'
 
     emailjs.sendForm(serviceID, templateID, e.target).then(
       () => {
-        alert('Sent!')
+        setModalContent('Email sent successfully!')
         setSending(false)
       },
       (err) => {
-        console.error('Failed to send email:', err)
-        alert('Failed to send email. Check console for details.')
+        setModalContent(`Failed to send email: ${JSON.stringify(err)}`)
         setSending(false)
       }
     )
   }
 
-  return (
-    <form
-      id="form"
-      onSubmit={handleSubmit}>
-      <div className="field">
-        <label htmlFor="file">File</label>
-        <input
-          type="file"
-          name="file"
-          id="file"
-        />
-      </div>
+  const handleCloseModal = () => {
+    setIsModalOpen(false)
+  }
 
-      <input
-        type="submit"
-        id="button"
-        value={sending ? 'Sending...' : 'Send Email'}
-        disabled={sending}
-      />
-    </form>
+  return (
+    <Container maxWidth="sm">
+      <Typography
+        variant="h6"
+        gutterBottom>
+        Send Email
+      </Typography>
+      <form
+        id="form"
+        onSubmit={handleSubmit}>
+        <Grid
+          container
+          spacing={3}>
+          <Grid
+            item
+            xs={12}>
+            <TextField
+              variant="outlined"
+              fullWidth
+              type="file"
+              InputLabelProps={{ shrink: true }}
+              InputProps={{
+                endAdornment: sending ? (
+                  <CheckCircleIcon style={{ color: green[500] }} />
+                ) : (
+                  <CloudUploadIcon />
+                ),
+              }}
+              name="file"
+              id="file"
+            />
+          </Grid>
+          <Grid
+            item
+            xs={12}>
+            <Box
+              textAlign="center"
+              mt={2}>
+              <Button
+                type="submit"
+                variant="contained"
+                color="primary"
+                disabled={sending}
+                startIcon={sending ? <CircularProgress size={24} /> : null}>
+                {sending ? 'Sending...' : 'Send Email'}
+              </Button>
+            </Box>
+          </Grid>
+        </Grid>
+      </form>
+      <Dialog
+        open={isModalOpen}
+        onClose={handleCloseModal}>
+        <DialogContent>
+          <DialogContentText>{modalContent}</DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseModal}>Close</Button>
+        </DialogActions>
+      </Dialog>
+    </Container>
   )
 }
