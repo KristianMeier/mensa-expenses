@@ -38,7 +38,7 @@ export const dan = {
   fill_all_fields: 'Udfyld venligst alle felter',
   // AfterSubmitModal
   after_submit_modal_title_succes: 'Udlæg indsendt',
-  after_submit_modal_info_succes: 'Indsendelse sendt til vores regnskabsfører',
+  after_submit_modal_info_succes: 'Udlæg sendt til vores regnskabsfører',
   after_submit_modal_title_fail: 'Udlæg ikke indsendt',
   after_submit_modal_info_fail:
     'Indsendelse mislykkedes, kontakt venligst it@mensa.dk',

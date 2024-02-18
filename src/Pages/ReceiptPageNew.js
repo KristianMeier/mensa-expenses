@@ -21,12 +21,34 @@ import { CloudUpload } from '@mui/icons-material'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import { green } from '@mui/material/colors'
 import InfoIcon from '@mui/icons-material/Info'
+import CircularProgress from '@mui/material/CircularProgress'
 
 emailjs.init('user_8HEIx6CnEORghk_fMdGcv')
 
 export const ReceiptPageNew = () => {
   const { TEXT } = useLanguageContext()
-  const [formData, setFormData] = useState({
+
+  const testData = {
+    amount: '1',
+    name: 'test test',
+    email: 'kkm@mensa.dk',
+    category: 'Hotel',
+    description: 'test test test',
+    receipt: null,
+    date: '2222-01-01',
+    placeholderReceipt: TEXT.no_file,
+  }
+
+  const [formData, setFormData] = useState(testData)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isAlertModalOpen, setIsAlertModalOpen] = useState(false)
+  const [infoDialogOpen, setInfoDialogOpen] = useState(false)
+
+  // Handle email dialog if failed/success
+  const [dialogMessage, setDialogMessage] = useState('')
+  const [dialogTitle, setDialogTitle] = useState('')
+
+  const noData = {
     amount: '',
     name: '',
     email: '',
@@ -35,14 +57,7 @@ export const ReceiptPageNew = () => {
     receipt: null,
     date: '',
     placeholderReceipt: TEXT.no_file,
-  })
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [isAlertModalOpen, setIsAlertModalOpen] = useState(false)
-  const [infoDialogOpen, setInfoDialogOpen] = useState(false)
-
-  // Handle email dialog if failed/success
-  const [dialogMessage, setDialogMessage] = useState('')
-  const [dialogTitle, setDialogTitle] = useState('')
+  }
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
@@ -94,16 +109,7 @@ export const ReceiptPageNew = () => {
   }
 
   const resetData = () => {
-    setFormData({
-      amount: '',
-      name: '',
-      email: '',
-      category: '',
-      description: '',
-      receipt: null,
-      date: '',
-      placeholderReceipt: TEXT.no_file,
-    })
+    setFormData(noData)
   }
 
   const handleModal = () => {
