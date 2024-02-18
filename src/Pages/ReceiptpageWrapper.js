@@ -83,7 +83,7 @@ export const ReceiptPageWrapper = ({ children, setShowTheRest }) => {
                   name="email"
                   required
                   fullWidth
-                  label="email"
+                  label="Email"
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </Grid>
