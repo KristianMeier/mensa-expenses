@@ -10,31 +10,37 @@ import {
   DialogContent,
   DialogContentText,
   DialogActions,
-  CircularProgress,
   Typography,
 } from '@mui/material'
-import {
-  CloudUpload as CloudUploadIcon,
-  CheckCircle as CheckCircleIcon,
-} from '@mui/icons-material'
-import { green } from '@mui/material/colors'
 import { useLanguageContext } from '../Context/LanguageContext'
-import imageCompression from 'browser-image-compression'
+import { CloudUpload } from '@mui/icons-material'
+import CheckCircleIcon from '@mui/icons-material/CheckCircle'
+import { green } from '@mui/material/colors'
 
 export const ReceiptPageWrapper = ({ children, setShowTheRest }) => {
   const { TEXT } = useLanguageContext()
-  const [sending, setSending] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [modalContent, setModalContent] = useState('')
   const [hideFileForm, setHideFileForm] = useState(false)
-  const [email, setEmail] = useState('')
+  const [fileChosen, setFileChosen] = useState(false)
+
+  const handleReceiptUpload = () => {
+    setFileChosen(true)
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault()
+
+    const fileInput = e.target.elements.file
+    if (fileInput.files[0].size > 10 * 1024 * 1024) {
+      setIsModalOpen(true)
+      setModalContent(TEXT.fileinput_toobig)
+      return
+    }
+
     setShowTheRest(true)
-    setSending(true)
     setIsModalOpen(true)
-    setModalContent('Sending...')
+    setModalContent(TEXT.fileinput_sending)
     setHideFileForm(true)
 
     emailjs.init('vewCrKxqS5W_lq7BU')
@@ -43,14 +49,14 @@ export const ReceiptPageWrapper = ({ children, setShowTheRest }) => {
 
     emailjs.sendForm(serviceID, templateID, e.target).then(
       () => {
-        setModalContent('Email sent successfully!')
-        setSending(false)
+        setModalContent(TEXT.fileinput_send)
       },
       (err) => {
-        setModalContent(`Failed to send email: ${JSON.stringify(err)}`)
-        setSending(false)
+        setModalContent(TEXT.fileinput_error)
+        console.log(err)
       }
     )
+    console.log(e.target)
   }
 
   const handleCloseModal = () => {
@@ -59,18 +65,7 @@ export const ReceiptPageWrapper = ({ children, setShowTheRest }) => {
 
   const showFileForm = hideFileForm === false
 
-  const [compressedImage, setCompressedImage] = useState(null)
-
-  const handleImageUpload = async (event) => {
-    const file = event.target.files[0] // Get the uploaded file
-    const options = {
-      maxSizeMB: 0.45, // Set the maximum size
-      maxWidthOrHeight: 1920, // Optional, to resize the image if it's too large
-      useWebWorker: true, // Use a web worker for better performance
-    }
-    const compressedFile = await imageCompression(file, options) // Compress the image
-    setCompressedImage(compressedFile)
-  }
+  const isNoReceiptUploaded = fileChosen === false
 
   return (
     <>
@@ -98,46 +93,74 @@ export const ReceiptPageWrapper = ({ children, setShowTheRest }) => {
                   required
                   fullWidth
                   label="Email"
-                  onChange={(e) => setEmail(e.target.value)}
                 />
               </Grid>
               <Grid
                 item
                 xs={12}>
-                <TextField
-                  fullWidth
-                  type="file"
-                  InputLabelProps={{ shrink: true }}
-                  InputProps={{
-                    endAdornment: sending ? (
-                      <CheckCircleIcon style={{ color: green[500] }} />
-                    ) : (
-                      <CloudUploadIcon />
-                    ),
-                  }}
-                  name="file"
-                  id="file"
-                  inputProps={{
-                    accept: 'image/jpeg, image/png, image/gif', // Specify accepted file types here
-                  }}
-                />
-              </Grid>
-              <Grid
-                item
-                xs={12}>
-                <Box
-                  textAlign="center"
-                  mt={1}
-                  mb={1}>
+                <Box sx={{ display: 'flex', alignItems: 'center' }}>
                   <Button
-                    type="submit"
-                    variant="contained"
-                    color="primary"
-                    disabled={sending}
-                    startIcon={sending ? <CircularProgress size={24} /> : null}>
-                    {sending ? 'Sending...' : 'Submit'}
+                    variant="outlined"
+                    component="label"
+                    style={{
+                      borderColor: !isNoReceiptUploaded
+                        ? green[500]
+                        : undefined,
+                      color: !isNoReceiptUploaded ? green[500] : undefined,
+                    }}>
+                    {!isNoReceiptUploaded ? (
+                      <CheckCircleIcon
+                        style={{ color: green[500], marginRight: '10px' }}
+                      />
+                    ) : (
+                      <CloudUpload style={{ marginRight: '10px' }} />
+                    )}
+
+                    {isNoReceiptUploaded
+                      ? TEXT.registrer_button_not_uploaded
+                      : TEXT.registrer_button_uploaded}
+                    <input
+                      fullWidth
+                      type="file"
+                      name="file"
+                      id="file"
+                      hidden
+                      accept="image/*"
+                      // dd this line to remove the underline
+                      onChange={handleReceiptUpload}
+                    />
                   </Button>
+
+                  {isNoReceiptUploaded && (
+                    <Typography
+                      variant="subtitle1"
+                      color="textSecondary"
+                      sx={{
+                        fontStyle: 'italic',
+                        color: 'secondary',
+                        paddingLeft: 1.5,
+                      }}>
+                      {TEXT.no_file}
+                    </Typography>
+                  )}
                 </Box>
+              </Grid>
+              <Grid
+                item
+                xs={12}>
+                {!isNoReceiptUploaded && (
+                  <Box
+                    textAlign="left"
+                    mt={1}
+                    mb={1}>
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      color="primary">
+                      {TEXT.submit_expense}
+                    </Button>
+                  </Box>
+                )}
               </Grid>
             </Grid>
           </form>
@@ -149,7 +172,7 @@ export const ReceiptPageWrapper = ({ children, setShowTheRest }) => {
             <DialogContentText>{modalContent}</DialogContentText>
           </DialogContent>
           <DialogActions>
-            <Button onClick={handleCloseModal}>Close</Button>
+            <Button onClick={handleCloseModal}>{TEXT.close}</Button>
           </DialogActions>
         </Dialog>
       </Container>

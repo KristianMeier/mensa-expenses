@@ -42,4 +42,8 @@ export const eng = {
   after_submit_modal_info_succes: 'Submition sent to our bookkeeper',
   after_submit_modal_title_fail: 'Expense not submitted',
   after_submit_modal_info_fail: 'Submition failed, please contact it@mensa.dk',
+  fileinput_toobig: 'Image must be less than 10MB',
+  fileinput_sending: 'Sending...',
+  fileinput_send: 'Email with receipt sent - Send receipt info now',
+  fileinput_error: 'Error sending receipt, contact',
 }

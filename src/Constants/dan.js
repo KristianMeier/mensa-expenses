@@ -42,4 +42,8 @@ export const dan = {
   after_submit_modal_title_fail: 'Udlæg ikke indsendt',
   after_submit_modal_info_fail:
     'Indsendelse mislykkedes, kontakt venligst it@mensa.dk',
+  fileinput_toobig: 'Billedet skal være mindre end 10MB',
+  fileinput_sending: 'Sender...',
+  fileinput_send: 'Email med bilag sendt. Send bilagsinfo nu',
+  fileinput_error: 'Fejl ved afsendelse af bilag, kontakt it@mensa.dk',
 }
