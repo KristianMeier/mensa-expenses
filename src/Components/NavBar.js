@@ -13,7 +13,7 @@ export const NavBar = () => {
       elevation={0}
       sx={{
         borderBottom: (theme) => `1px solid ${theme.palette.divider}`,
-        mb: 3,
+        mb: 2,
         zIndex: (theme) => theme.zIndex.drawer + 1,
       }}>
       <Toolbar sx={{ flexWrap: 'wrap', justifyContent: 'flex-end' }}>

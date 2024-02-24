@@ -24,8 +24,6 @@ import { green } from '@mui/material/colors'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import { CustomGrid } from '../Components/CustomGrid'
 
-emailjs.init('user_8HEIx6CnEORghk_fMdGcv')
-
 export const ReceiptPageNew = () => {
   const { TEXT } = useLanguageContext()
 
@@ -57,23 +55,42 @@ export const ReceiptPageNew = () => {
   const handleAlertModal = () => {
     setIsAlertModalOpen(!isAlertModalOpen)
   }
+  const userdId = 'user_8HEIx6CnEORghk_fMdGcv'
+  const serviceId = 'service_qeoz2v8'
+  const templateId = 'template_jyhtxjp'
+  const publicKey = 'vewCrKxqS5W_lq7BU'
+
+  emailjs.init(userdId)
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    const serviceID = 'service_qeoz2v8'
-    const templateID = 'template_jyhtxjp'
 
-    const fileInput = e.target.elements.file
-    if (fileInput.files[0].size > 10 * 1024 * 1024) {
-      setIsModalOpen(true)
-      setModalContent(TEXT.fileinput_toobig)
-      return
-    }
+    // const fileInput = e.target.elements.file
+    // if (fileInput.files[0].size > 10 * 1024 * 1024) {
+    //   setIsModalOpen(true)
+    //   setModalContent(TEXT.fileinput_toobig)
+    //   return
+    // }
 
-    emailjs.sendForm(serviceID, templateID, e.target, 'vewCrKxqS5W_lq7BU').then(
+    emailjs.sendForm(serviceId, templateId, e.target, publicKey).then(
       (response) => {
         console.log('Email successfully sent!', response)
-        setDialogTitle(TEXT.after_submit_modal_title_succes)
+        if (
+          !e.target.name.value ||
+          !e.target.email.value ||
+          !e.target.date.value ||
+          !e.target.amount.value ||
+          !e.target.category.value ||
+          !e.target.description.value ||
+          !e.target.file
+        ) {
+          handleAlertModal()
+          return
+        }
+        setDialogTitle(
+          TEXT.after_submit_modal_title_succes,
+          e.target.file.value
+        )
         setDialogMessage(TEXT.after_submit_modal_info_succes)
       },
       (error) => {
@@ -84,18 +101,18 @@ export const ReceiptPageNew = () => {
     )
     console.log(e.target.name.value)
 
-    if (
-      !e.target.name.value ||
-      !e.target.email.value ||
-      !e.target.date.value ||
-      !e.target.amount.value ||
-      !e.target.category.value ||
-      !e.target.description.value ||
-      !e.target.file
-    ) {
-      handleAlertModal()
-      return
-    }
+    // if (
+    //   !e.target.name.value ||
+    //   !e.target.email.value ||
+    //   !e.target.date.value ||
+    //   !e.target.amount.value ||
+    //   !e.target.category.value ||
+    //   !e.target.description.value ||
+    //   !e.target.file
+    // ) {
+    //   handleAlertModal()
+    //   return
+    // }
 
     handleModal()
   }
@@ -105,9 +122,22 @@ export const ReceiptPageNew = () => {
   }
 
   return (
-    <Container>
-      <Grid container>
+    <Container
+      maxWidth="sm"
+      // sx={{ minWidth: '300px' }}
+      sx={{ minWidth: '330px' }}>
+      <Grid
+        container
+        mt={0}
+        sx={{
+          alignItems: 'center',
+          justifyContent: 'center',
+          display: 'flex',
+          flexDirection: 'column',
+          minWidth: '300px',
+        }}>
         <form
+          sx={{ minWidth: '300px' }}
           id="form"
           onSubmit={handleSubmit}>
           <CustomGrid>
@@ -168,7 +198,7 @@ export const ReceiptPageNew = () => {
               fullWidth
               label={TEXT.commentary}
               multiline
-              rows={4}
+              rows={3}
             />
           </CustomGrid>
           <CustomGrid>
@@ -176,6 +206,7 @@ export const ReceiptPageNew = () => {
               <Button
                 variant="outlined"
                 component="label"
+                fullWidth
                 style={{
                   borderColor: isFileChosen ? green[500] : undefined,
                   color: isFileChosen ? green[500] : undefined,
@@ -200,18 +231,6 @@ export const ReceiptPageNew = () => {
                   onChange={handleReceiptUpload}
                 />
               </Button>
-              {!isFileChosen && (
-                <Typography
-                  variant="subtitle1"
-                  color="textSecondary"
-                  sx={{
-                    fontStyle: 'italic',
-                    color: 'secondary',
-                    paddingLeft: 1.5,
-                  }}>
-                  {TEXT.no_file}
-                </Typography>
-              )}
             </Box>
           </CustomGrid>
           <CustomGrid>
@@ -233,12 +252,21 @@ export const ReceiptPageNew = () => {
           </CustomGrid>
         </form>
       </Grid>
+      {/* 
+        Alert Modal Start
+      */}
       <Dialog
         open={isAlertModalOpen}
         onClose={handleAlertModal}>
         <DialogTitle>{TEXT.fill_all_fields}</DialogTitle>
         <Button onClick={handleAlertModal}>{TEXT.close}</Button>
       </Dialog>
+      {/*
+        Alert Modal End
+      */}
+      {/* 
+        After Submit Modal Start
+      */}
       <Dialog
         open={isModalOpen}
         onClose={handleModal}>
@@ -259,6 +287,13 @@ export const ReceiptPageNew = () => {
         </DialogContent>
         <Button onClick={handleModal}>{TEXT.close}</Button>
       </Dialog>
+      {/* 
+        After Submit Modal End
+      */}
+
+      {/* 
+        Info Modal Start
+       */}
       <Dialog
         open={infoDialogOpen}
         onClose={handleInfoDialogClose}>
@@ -272,7 +307,13 @@ export const ReceiptPageNew = () => {
           <Button onClick={handleInfoDialogClose}>{TEXT.close}</Button>
         </DialogActions>
       </Dialog>
-      <Dialog
+      {/*
+        Info Modal End 
+       */}
+      {/* 
+        Image Too Big Modal Start
+      */}
+      {/* <Dialog
         open={isModalOpen}
         onClose={handleCloseModal}>
         <DialogContent>
@@ -281,7 +322,10 @@ export const ReceiptPageNew = () => {
         <DialogActions>
           <Button onClick={handleCloseModal}>{TEXT.close}</Button>
         </DialogActions>
-      </Dialog>
+      </Dialog> */}
+      {/* 
+        Image Too Big Modal End
+      */}
     </Container>
   )
 }

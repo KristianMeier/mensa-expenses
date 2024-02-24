@@ -29,7 +29,7 @@ export const eng = {
     'Events',
   ],
   default_category: 'Events',
-  demo: 'Demo',
+  demo: 'Expenses',
   feature_heading: 'Frivillig-bilag',
   month: '/mo',
   receipt_title: 'Expense Handling',
