@@ -50,6 +50,7 @@ export const ReceiptPageWrapper = ({ children, setShowTheRest }) => {
     emailjs.sendForm(serviceID, templateID, e.target).then(
       () => {
         setModalContent(TEXT.fileinput_send)
+        console.log(e.target)
       },
       (err) => {
         setModalContent(TEXT.fileinput_error)
@@ -120,7 +121,6 @@ export const ReceiptPageWrapper = ({ children, setShowTheRest }) => {
                       ? TEXT.registrer_button_not_uploaded
                       : TEXT.registrer_button_uploaded}
                     <input
-                      fullWidth
                       type="file"
                       name="file"
                       id="file"
