@@ -1,7 +1,6 @@
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import Container from '@mui/material/Container'
-import Link from '@mui/material/Link'
 
 export const Footer = () => {
   return (
@@ -21,13 +20,7 @@ export const Footer = () => {
           variant="body2"
           color="text.secondary"
           textAlign="center">
-          {'Copyright © '}
-          <Link
-            color="inherit"
-            href="http://www.google.com">
-            www.mensa.dk
-          </Link>{' '}
-          {new Date().getFullYear()}
+          Kristian, {new Date().getFullYear()}
         </Typography>
       </Container>
     </Box>

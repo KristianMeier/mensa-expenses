@@ -19,92 +19,56 @@ import emailjs from 'emailjs-com'
 import { useState } from 'react'
 import InfoIcon from '@mui/icons-material/Info'
 import CircularProgress from '@mui/material/CircularProgress'
-import { ReceiptPageWrapper } from './ReceiptpageWrapper'
 import { CloudUpload } from '@mui/icons-material'
 import { green } from '@mui/material/colors'
 import CheckCircleIcon from '@mui/icons-material/CheckCircle'
+import { CustomGrid } from '../Components/CustomGrid'
 
-// Initialize emailjs
 emailjs.init('user_8HEIx6CnEORghk_fMdGcv')
 
 export const ReceiptPageNew = () => {
   const { TEXT } = useLanguageContext()
 
-  // Initial data for testing or defaults
-  const testData = {
-    amount: '1',
-    name: 'test test',
-    email: 'kkm@mensa.dk',
-    category: 'Hotel',
-    description: 'test test test',
-    date: '2222-01-01',
-    file: null, // Added file to the form data
-  }
-
-  // State for form data and modals
-  const [formData, setFormData] = useState(testData)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isAlertModalOpen, setIsAlertModalOpen] = useState(false)
   const [infoDialogOpen, setInfoDialogOpen] = useState(false)
-
-  // State for email submission dialog
   const [dialogMessage, setDialogMessage] = useState('')
   const [dialogTitle, setDialogTitle] = useState('')
+  const [isFileChosen, setIsFileChosen] = useState(false)
 
-  // Empty form data for reset
-  const noData = {
-    amount: '',
-    name: '',
-    email: '',
-    category: '',
-    description: '',
-    date: '',
-    file: null, // Ensure file is also reset
-  }
+  const [modalContent, setModalContent] = useState('')
 
-  // Function to handle input changes for text fields
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value })
-  }
-
-  // Function to handle file input change
-  const handleFileChange = (e) => {
-    if (e.target.files[0]) {
-      setFormData({ ...formData, file: e.target.files[0] })
-    }
-  }
-
-  // Function to handle opening the info dialog
   const handleInfoDialogOpen = () => {
     setInfoDialogOpen(true)
   }
 
-  // Function to handle closing the info dialog
   const handleInfoDialogClose = () => {
     setInfoDialogOpen(false)
   }
 
-  // Function to reset form data to initial state
-  const resetData = () => {
-    setFormData(noData)
+  const handleReceiptUpload = () => {
+    setIsFileChosen(true)
   }
 
-  // Function to toggle the main modal
   const handleModal = () => {
     setIsModalOpen(!isModalOpen)
   }
 
-  // Function to toggle the alert modal
   const handleAlertModal = () => {
     setIsAlertModalOpen(!isAlertModalOpen)
   }
-
-  const isReceiptUploaded = formData.file !== null
 
   const handleSubmit = (e) => {
     e.preventDefault()
     const serviceID = 'service_qeoz2v8'
     const templateID = 'template_jyhtxjp'
+
+    const fileInput = e.target.elements.file
+    if (fileInput.files[0].size > 10 * 1024 * 1024) {
+      setIsModalOpen(true)
+      setModalContent(TEXT.fileinput_toobig)
+      return
+    }
 
     emailjs.sendForm(serviceID, templateID, e.target, 'vewCrKxqS5W_lq7BU').then(
       (response) => {
@@ -136,80 +100,58 @@ export const ReceiptPageNew = () => {
     handleModal()
   }
 
+  const handleCloseModal = () => {
+    setIsModalOpen(false)
+  }
+
   return (
-    <Container
-      maxWidth="sm"
-      sx={{ position: 'relative' }}>
-      <Grid
-        container
-        spacing={3}>
+    <Container>
+      <Grid container>
         <form
           id="form"
           onSubmit={handleSubmit}>
-          <Grid
-            item
-            xs={12}>
+          <CustomGrid>
             <TextField
               name="name"
               required
               fullWidth
               label={TEXT.name}
-              value={formData.name}
-              onChange={handleChange}
             />
-          </Grid>
-          <Grid
-            item
-            xs={12}>
+          </CustomGrid>
+          <CustomGrid>
             <TextField
               name="email"
               required
               fullWidth
               label={TEXT.email}
-              value={formData.email}
-              onChange={handleChange}
             />
-          </Grid>
-          <Grid
-            item
-            xs={12}>
+          </CustomGrid>
+          <CustomGrid>
             <TextField
               name="date"
               required
               fullWidth
               label={TEXT.receipt_date}
               type="date"
-              value={formData.date}
-              onChange={handleChange}
-              InputLabelProps={{
-                shrink: true,
-              }}
+              InputLabelProps={{ shrink: true }}
             />
-          </Grid>
-          <Grid
-            item
-            xs={12}>
+          </CustomGrid>
+          <CustomGrid>
             <TextField
               name="amount"
               fullWidth
               required
               type="number"
               label={TEXT.receipt_amount}
-              value={formData.amount}
-              onChange={handleChange}
             />
-          </Grid>
-          <Grid
-            item
-            xs={12}>
+          </CustomGrid>
+          <CustomGrid>
             <TextField
               name="category"
               select
               fullWidth
               required
-              label={TEXT.category}
-              value={formData.category}
-              onChange={handleChange}>
+              label={TEXT.category}>
               {TEXT.categories.map((item) => (
                 <MenuItem
                   key={item}
@@ -218,32 +160,27 @@ export const ReceiptPageNew = () => {
                 </MenuItem>
               ))}
             </TextField>
-          </Grid>
-          <Grid
-            item
-            xs={12}>
+          </CustomGrid>
+          <CustomGrid>
             <TextField
               name="description"
               required
               fullWidth
               label={TEXT.commentary}
-              value={formData.description}
-              onChange={handleChange}
+              multiline
+              rows={4}
             />
-          </Grid>
-          {/* FileInput starts Here */}
-          <Grid
-            item
-            xs={12}>
+          </CustomGrid>
+          <CustomGrid>
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
               <Button
                 variant="outlined"
                 component="label"
                 style={{
-                  borderColor: isReceiptUploaded ? green[500] : undefined,
-                  color: isReceiptUploaded ? green[500] : undefined,
+                  borderColor: isFileChosen ? green[500] : undefined,
+                  color: isFileChosen ? green[500] : undefined,
                 }}>
-                {isReceiptUploaded ? (
+                {isFileChosen ? (
                   <CheckCircleIcon
                     style={{ color: green[500], marginRight: '10px' }}
                   />
@@ -251,7 +188,7 @@ export const ReceiptPageNew = () => {
                   <CloudUpload style={{ marginRight: '10px' }} />
                 )}
 
-                {!isReceiptUploaded
+                {!isFileChosen
                   ? TEXT.registrer_button_not_uploaded
                   : TEXT.registrer_button_uploaded}
                 <input
@@ -260,10 +197,10 @@ export const ReceiptPageNew = () => {
                   id="file"
                   hidden
                   accept="image/*"
-                  onChange={handleFileChange}
+                  onChange={handleReceiptUpload}
                 />
               </Button>
-              {!isReceiptUploaded && (
+              {!isFileChosen && (
                 <Typography
                   variant="subtitle1"
                   color="textSecondary"
@@ -276,11 +213,8 @@ export const ReceiptPageNew = () => {
                 </Typography>
               )}
             </Box>
-          </Grid>
-          {/* FileInput ends here */}
-          <Grid
-            item
-            xs={12}>
+          </CustomGrid>
+          <CustomGrid>
             <Button
               variant="contained"
               color="primary"
@@ -296,19 +230,14 @@ export const ReceiptPageNew = () => {
                 <InfoIcon />
               </IconButton>
             </Tooltip>
-          </Grid>
+          </CustomGrid>
         </form>
       </Grid>
       <Dialog
         open={isAlertModalOpen}
         onClose={handleAlertModal}>
         <DialogTitle>{TEXT.fill_all_fields}</DialogTitle>
-        <Button
-          onClick={() => {
-            handleAlertModal()
-          }}>
-          {TEXT.close}
-        </Button>
+        <Button onClick={handleAlertModal}>{TEXT.close}</Button>
       </Dialog>
       <Dialog
         open={isModalOpen}
@@ -328,13 +257,7 @@ export const ReceiptPageNew = () => {
             <DialogContentText>{dialogMessage}</DialogContentText>
           )}
         </DialogContent>
-        <Button
-          onClick={() => {
-            handleModal()
-            resetData()
-          }}>
-          {TEXT.close}
-        </Button>
+        <Button onClick={handleModal}>{TEXT.close}</Button>
       </Dialog>
       <Dialog
         open={infoDialogOpen}
@@ -347,6 +270,16 @@ export const ReceiptPageNew = () => {
         </DialogContent>
         <DialogActions>
           <Button onClick={handleInfoDialogClose}>{TEXT.close}</Button>
+        </DialogActions>
+      </Dialog>
+      <Dialog
+        open={isModalOpen}
+        onClose={handleCloseModal}>
+        <DialogContent>
+          <DialogContentText>{modalContent}</DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseModal}>{TEXT.close}</Button>
         </DialogActions>
       </Dialog>
     </Container>
