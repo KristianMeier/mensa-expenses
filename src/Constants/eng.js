@@ -48,4 +48,6 @@ export const eng = {
   fileinput_error: 'Error sending receipt, contact',
   reg_no: 'Reg. no.',
   account_no: 'Account no.',
+  //
+  reset_form: 'Reset',
 }

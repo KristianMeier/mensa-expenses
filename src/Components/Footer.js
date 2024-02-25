@@ -20,7 +20,7 @@ export const Footer = () => {
           variant="body2"
           color="text.secondary"
           textAlign="center">
-          Kristian, {new Date().getFullYear()}
+          KKM - {new Date().getFullYear()}
         </Typography>
       </Container>
     </Box>

@@ -48,4 +48,6 @@ export const dan = {
   fileinput_error: 'Fejl ved afsendelse af bilag, kontakt it@mensa.dk',
   reg_no: 'Reg. nr.',
   account_no: 'Konto nr.',
+  //
+  reset_form: 'Reset',
 }

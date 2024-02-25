@@ -6,17 +6,13 @@ import {
   MenuItem,
   Dialog,
   DialogTitle,
-  Tooltip,
-  IconButton,
   DialogContent,
   DialogContentText,
-  DialogActions,
   Box,
 } from '@mui/material'
 import { useLanguageContext } from '../Context/LanguageContext'
 import emailjs from 'emailjs-com'
 import { useState } from 'react'
-import InfoIcon from '@mui/icons-material/Info'
 import CircularProgress from '@mui/material/CircularProgress'
 import { CloudUpload } from '@mui/icons-material'
 import { green } from '@mui/material/colors'
@@ -28,13 +24,10 @@ export const ReceiptPageNew = () => {
 
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [isAlertModalOpen, setIsAlertModalOpen] = useState(false)
-  const [infoDialogOpen, setInfoDialogOpen] = useState(false)
   const [dialogMessage, setDialogMessage] = useState('')
   const [dialogTitle, setDialogTitle] = useState('')
   const [isFileChosen, setIsFileChosen] = useState(false)
 
-  const handleInfoDialogOpen = () => setInfoDialogOpen(true)
-  const handleInfoDialogClose = () => setInfoDialogOpen(false)
   const handleReceiptUpload = () => setIsFileChosen(true)
   const handleModal = () => setIsModalOpen(!isModalOpen)
   const handleAlertModal = () => setIsAlertModalOpen(!isAlertModalOpen)
@@ -107,6 +100,7 @@ export const ReceiptPageNew = () => {
             <TextField
               name="regNo"
               required
+              type="number"
               fullWidth
               label={TEXT.reg_no}
             />
@@ -115,6 +109,7 @@ export const ReceiptPageNew = () => {
             <TextField
               name="accountNo"
               required
+              type="number"
               fullWidth
               label={TEXT.account_no}
             />
@@ -207,19 +202,9 @@ export const ReceiptPageNew = () => {
             <Button
               onClick={() => window.location.reload()}
               variant="contained"
-              color="secondary"
-              type="submit">
-              Reset
+              color="secondary">
+              {TEXT.reset_form}
             </Button>
-            <Tooltip
-              title={TEXT.how_to_use}
-              sx={{ ml: 1 }}>
-              <IconButton
-                size={'large'}
-                onClick={handleInfoDialogOpen}>
-                <InfoIcon />
-              </IconButton>
-            </Tooltip>
           </CustomGrid>
         </form>
       </Grid>
@@ -250,20 +235,6 @@ export const ReceiptPageNew = () => {
           )}
         </DialogContent>
         <Button onClick={() => handleModal()}>{TEXT.close}</Button>
-      </Dialog>
-      {/*  Info Modal */}
-      <Dialog
-        open={infoDialogOpen}
-        onClose={handleInfoDialogClose}>
-        <DialogTitle>{TEXT.registrer_modal_title}</DialogTitle>
-        <DialogContent>
-          {TEXT.registrer_modal_info.map((content, index) => (
-            <DialogContentText key={index}>{content}</DialogContentText>
-          ))}
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleInfoDialogClose}>{TEXT.close}</Button>
-        </DialogActions>
       </Dialog>
     </Container>
   )
