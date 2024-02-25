@@ -35,7 +35,7 @@ export const dan = {
   name: 'Navn',
   email: 'Email',
   no_file: 'Ingen fil valgt',
-  fill_all_fields: 'Udfyld venligst alle felter',
+  fill_all_fields: 'Venligst upload bilag og udfyld alle felter',
   // AfterSubmitModal
   after_submit_modal_title_succes: 'Udlæg indsendt',
   after_submit_modal_info_succes: 'Udlæg sendt til vores regnskabsfører',
@@ -46,4 +46,6 @@ export const dan = {
   fileinput_sending: 'Sender...',
   fileinput_send: 'Email med bilag sendt. Send bilagsinfo nu',
   fileinput_error: 'Fejl ved afsendelse af bilag, kontakt it@mensa.dk',
+  reg_no: 'Reg. nr.',
+  account_no: 'Konto nr.',
 }

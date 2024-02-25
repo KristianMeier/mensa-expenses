@@ -36,7 +36,7 @@ export const eng = {
   name: 'Name',
   email: 'Email',
   no_file: 'No file selected',
-  fill_all_fields: 'Please fill all fields',
+  fill_all_fields: 'Please upload receipt and fill all fields',
   // AfterSubmitModal
   after_submit_modal_title_succes: 'Expense submitted',
   after_submit_modal_info_succes: 'Submition sent to our bookkeeper',
@@ -46,4 +46,6 @@ export const eng = {
   fileinput_sending: 'Sending...',
   fileinput_send: 'Email with receipt sent - Send receipt info now',
   fileinput_error: 'Error sending receipt, contact',
+  reg_no: 'Reg. no.',
+  account_no: 'Account no.',
 }

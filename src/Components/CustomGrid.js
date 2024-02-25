@@ -5,7 +5,10 @@ export const CustomGrid = ({ children }) => {
     <Grid
       mb={1.5}
       item
-      xs={12}>
+      xs={12}
+      sx={{
+        width: 330,
+      }}>
       {children}
     </Grid>
   )

@@ -12,7 +12,6 @@ import {
   DialogContentText,
   DialogActions,
   Box,
-  Typography,
 } from '@mui/material'
 import { useLanguageContext } from '../Context/LanguageContext'
 import emailjs from 'emailjs-com'
@@ -34,27 +33,12 @@ export const ReceiptPageNew = () => {
   const [dialogTitle, setDialogTitle] = useState('')
   const [isFileChosen, setIsFileChosen] = useState(false)
 
-  const [modalContent, setModalContent] = useState('')
+  const handleInfoDialogOpen = () => setInfoDialogOpen(true)
+  const handleInfoDialogClose = () => setInfoDialogOpen(false)
+  const handleReceiptUpload = () => setIsFileChosen(true)
+  const handleModal = () => setIsModalOpen(!isModalOpen)
+  const handleAlertModal = () => setIsAlertModalOpen(!isAlertModalOpen)
 
-  const handleInfoDialogOpen = () => {
-    setInfoDialogOpen(true)
-  }
-
-  const handleInfoDialogClose = () => {
-    setInfoDialogOpen(false)
-  }
-
-  const handleReceiptUpload = () => {
-    setIsFileChosen(true)
-  }
-
-  const handleModal = () => {
-    setIsModalOpen(!isModalOpen)
-  }
-
-  const handleAlertModal = () => {
-    setIsAlertModalOpen(!isAlertModalOpen)
-  }
   const userdId = 'user_8HEIx6CnEORghk_fMdGcv'
   const serviceId = 'service_qeoz2v8'
   const templateId = 'template_jyhtxjp'
@@ -65,28 +49,14 @@ export const ReceiptPageNew = () => {
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    // const fileInput = e.target.elements.file
-    // if (fileInput.files[0].size > 10 * 1024 * 1024) {
-    //   setIsModalOpen(true)
-    //   setModalContent(TEXT.fileinput_toobig)
-    //   return
-    // }
+    if (isFileChosen === false) {
+      handleAlertModal()
+      return
+    }
 
     emailjs.sendForm(serviceId, templateId, e.target, publicKey).then(
       (response) => {
         console.log('Email successfully sent!', response)
-        if (
-          !e.target.name.value ||
-          !e.target.email.value ||
-          !e.target.date.value ||
-          !e.target.amount.value ||
-          !e.target.category.value ||
-          !e.target.description.value ||
-          !e.target.file
-        ) {
-          handleAlertModal()
-          return
-        }
         setDialogTitle(
           TEXT.after_submit_modal_title_succes,
           e.target.file.value
@@ -99,33 +69,11 @@ export const ReceiptPageNew = () => {
         setDialogMessage(TEXT.after_submit_modal_info_fail)
       }
     )
-    console.log(e.target.name.value)
-
-    // if (
-    //   !e.target.name.value ||
-    //   !e.target.email.value ||
-    //   !e.target.date.value ||
-    //   !e.target.amount.value ||
-    //   !e.target.category.value ||
-    //   !e.target.description.value ||
-    //   !e.target.file
-    // ) {
-    //   handleAlertModal()
-    //   return
-    // }
-
     handleModal()
   }
 
-  const handleCloseModal = () => {
-    setIsModalOpen(false)
-  }
-
   return (
-    <Container
-      maxWidth="sm"
-      // sx={{ minWidth: '300px' }}
-      sx={{ minWidth: '330px' }}>
+    <Container maxWidth="sm">
       <Grid
         container
         mt={0}
@@ -137,7 +85,6 @@ export const ReceiptPageNew = () => {
           minWidth: '300px',
         }}>
         <form
-          sx={{ minWidth: '300px' }}
           id="form"
           onSubmit={handleSubmit}>
           <CustomGrid>
@@ -154,6 +101,22 @@ export const ReceiptPageNew = () => {
               required
               fullWidth
               label={TEXT.email}
+            />
+          </CustomGrid>
+          <CustomGrid>
+            <TextField
+              name="regNo"
+              required
+              fullWidth
+              label={TEXT.reg_no}
+            />
+          </CustomGrid>
+          <CustomGrid>
+            <TextField
+              name="accountNo"
+              required
+              fullWidth
+              label={TEXT.account_no}
             />
           </CustomGrid>
           <CustomGrid>
@@ -227,7 +190,7 @@ export const ReceiptPageNew = () => {
                   name="file"
                   id="file"
                   hidden
-                  accept="image/*"
+                  accept="image/*,application/pdf"
                   onChange={handleReceiptUpload}
                 />
               </Button>
@@ -235,16 +198,24 @@ export const ReceiptPageNew = () => {
           </CustomGrid>
           <CustomGrid>
             <Button
+              sx={{ mr: 2 }}
               variant="contained"
               color="primary"
               type="submit">
               {TEXT.submit_expense}
             </Button>
+            <Button
+              onClick={() => window.location.reload()}
+              variant="contained"
+              color="secondary"
+              type="submit">
+              Reset
+            </Button>
             <Tooltip
               title={TEXT.how_to_use}
               sx={{ ml: 1 }}>
               <IconButton
-                size={'medium'}
+                size={'large'}
                 onClick={handleInfoDialogOpen}>
                 <InfoIcon />
               </IconButton>
@@ -252,24 +223,17 @@ export const ReceiptPageNew = () => {
           </CustomGrid>
         </form>
       </Grid>
-      {/* 
-        Alert Modal Start
-      */}
+      {/* Alert Modal */}
       <Dialog
         open={isAlertModalOpen}
         onClose={handleAlertModal}>
         <DialogTitle>{TEXT.fill_all_fields}</DialogTitle>
         <Button onClick={handleAlertModal}>{TEXT.close}</Button>
       </Dialog>
-      {/*
-        Alert Modal End
-      */}
-      {/* 
-        After Submit Modal Start
-      */}
+      {/* Submit Modal */}
       <Dialog
         open={isModalOpen}
-        onClose={handleModal}>
+        onClose={() => handleModal()}>
         <DialogTitle>{dialogTitle}</DialogTitle>
         <DialogContent>
           {dialogMessage === '' ? (
@@ -285,15 +249,9 @@ export const ReceiptPageNew = () => {
             <DialogContentText>{dialogMessage}</DialogContentText>
           )}
         </DialogContent>
-        <Button onClick={handleModal}>{TEXT.close}</Button>
+        <Button onClick={() => handleModal()}>{TEXT.close}</Button>
       </Dialog>
-      {/* 
-        After Submit Modal End
-      */}
-
-      {/* 
-        Info Modal Start
-       */}
+      {/*  Info Modal */}
       <Dialog
         open={infoDialogOpen}
         onClose={handleInfoDialogClose}>
@@ -307,25 +265,6 @@ export const ReceiptPageNew = () => {
           <Button onClick={handleInfoDialogClose}>{TEXT.close}</Button>
         </DialogActions>
       </Dialog>
-      {/*
-        Info Modal End 
-       */}
-      {/* 
-        Image Too Big Modal Start
-      */}
-      {/* <Dialog
-        open={isModalOpen}
-        onClose={handleCloseModal}>
-        <DialogContent>
-          <DialogContentText>{modalContent}</DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleCloseModal}>{TEXT.close}</Button>
-        </DialogActions>
-      </Dialog> */}
-      {/* 
-        Image Too Big Modal End
-      */}
     </Container>
   )
 }
